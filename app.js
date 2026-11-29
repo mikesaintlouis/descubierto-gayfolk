@@ -32,8 +32,18 @@
   for (const pill of pills) {
     pill.addEventListener('click', () => {
       activeFilter = pill.dataset.filter || 'all';
-      for (const p of pills) p.classList.toggle('is-active', p === pill);
+      for (const p of pills) {
+        p.classList.toggle('is-active', p === pill);
+        p.setAttribute('aria-pressed', String(p === pill));
+      }
       apply();
+    });
+  }
+  for (const pill of pills) pill.setAttribute('aria-pressed', String(pill.dataset.filter === activeFilter));
+  for (const route of document.querySelectorAll('[data-route-filter]')) {
+    route.addEventListener('click', () => {
+      if (search) search.value = '';
+      pills.find(pill => pill.dataset.filter === route.dataset.routeFilter)?.click();
     });
   }
 })();

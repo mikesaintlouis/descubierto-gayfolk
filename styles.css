@@ -155,6 +155,12 @@ p { text-wrap: pretty; }
 .btn--outline:hover { background: var(--color-surface-2); border-color: var(--color-primary); }
 .btn--ghost { color: var(--color-text-muted); padding-inline: var(--space-3); }
 .btn--ghost:hover { color: var(--color-text); }
+.listening-routes { display: grid; gap: .45rem; max-width: 37rem; margin-top: 1.2rem; }
+.listening-routes a { display: grid; gap: .15rem; padding: .55rem .7rem; border-left: 2px solid var(--color-primary); background: var(--color-surface); color: var(--color-text); text-decoration: none; }
+.listening-routes a:hover { background: var(--color-surface-2); text-decoration: underline; }
+.listening-routes span { color: var(--color-warm); font: 500 .72rem/1.35 var(--font-mono); }
+.listening-routes strong { font-size: var(--text-sm); }
+.listening-routes + .hero-actions { margin-top: .45rem; }
 
 .cover-frame {
   border: 1px solid var(--color-border-strong);
